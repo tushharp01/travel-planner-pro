@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Planner Pro</title>
+  <meta name="description" content="Plan trips: itinerary, budget, packing list and notes. Works offline, data stays in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>✈️ Travel Planner Pro</h1>
+    <div class="actions">
+      <select id="tripSelect" aria-label="Select trip"></select>
+      <button id="newTrip" class="primary">+ New trip</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="empty" class="card center" hidden>
+      <h2>Plan your next adventure</h2>
+      <p>Create a trip to start building your itinerary, budget and packing list.</p>
+      <button id="emptyNew" class="primary">+ Create your first trip</button>
+    </section>
+
+    <section id="trip" hidden>
+      <div id="summary" class="card summary"></div>
+
+      <nav class="tabs" role="tablist" aria-label="Trip sections">
+        <button role="tab" data-tab="itinerary" class="active">🗺️ Itinerary</button>
+        <button role="tab" data-tab="budget">💰 Budget</button>
+        <button role="tab" data-tab="packing">🎒 Packing</button>
+        <button role="tab" data-tab="notes">📝 Notes</button>
+      </nav>
+
+      <div id="tab-itinerary" class="panel">
+        <form id="itemForm" class="card grid">
+          <label>Date <input type="date" name="date" required></label>
+          <label>Time <input type="time" name="time"></label>
+          <label class="wide">Activity <input name="title" placeholder="e.g. Visit the Louvre" required maxlength="120"></label>
+          <label>Place <input name="place" placeholder="Location (optional)" maxlength="120"></label>
+          <label>Category <select name="category"></select></label>
+          <label>Cost <input type="number" name="cost" min="0" step="0.01" placeholder="0"></label>
+          <button class="primary">Add to itinerary</button>
+        </form>
+        <div id="itineraryList"></div>
+      </div>
+
+      <div id="tab-budget" class="panel" hidden>
+        <div id="budgetSummary" class="card"></div>
+        <form id="expenseForm" class="card grid">
+          <label class="wide">Expense <input name="title" placeholder="e.g. Train tickets" required maxlength="120"></label>
+          <label>Category <select name="category"></select></label>
+          <label>Amount <input type="number" name="amount" min="0" step="0.01" required></label>
+          <label>Date <input type="date" name="date"></label>
+          <button class="primary">Add expense</button>
+        </form>
+        <div id="expenseList" class="card"></div>
+      </div>
+
+      <div id="tab-packing" class="panel" hidden>
+        <form id="packForm" class="card row">
+          <input name="text" placeholder="Add item (e.g. Passport)" required maxlength="80">
+          <button class="primary">Add</button>
+          <button type="button" id="starterList">Add starter list</button>
+        </form>
+        <div id="packProgress"></div>
+        <ul id="packList" class="card list"></ul>
+      </div>
+
+      <div id="tab-notes" class="panel" hidden>
+        <textarea id="notes" class="card" rows="12" placeholder="Bookings, confirmation numbers, addresses, ideas..."></textarea>
+      </div>
+
+      <div class="row tools">
+        <button id="editTrip">Edit trip</button>
+        <button id="deleteTrip" class="danger">Delete trip</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button id="exportBtn">⬇ Export data</button>
+    <label class="btn">⬆ Import data<input type="file" id="importFile" accept="application/json" hidden></label>
+    <button id="printBtn">🖨 Print</button>
+    <span class="muted">Data is saved in your browser only.</span>
+  </footer>
+
+  <dialog id="tripDialog">
+    <form id="tripForm" class="grid">
+      <h2 id="dlgTitle" class="wide">New trip</h2>
+      <label class="wide">Trip name <input name="name" required maxlength="80" placeholder="Summer in Europe"></label>
+      <label class="wide">Destination <input name="destination" maxlength="80" placeholder="Paris, France"></label>
+      <label>Start <input type="date" name="start" required></label>
+      <label>End <input type="date" name="end" required></label>
+      <label>Currency
+        <select name="currency">
+          <option>USD</option><option>EUR</option><option>GBP</option><option selected>INR</option>
+          <option>JPY</option><option>AUD</option><option>CAD</option><option>AED</option><option>SGD</option>
+        </select>
+      </label>
+      <label>Total budget <input type="number" name="budget" min="0" step="0.01" placeholder="0"></label>
+      <div class="row wide end">
+        <button type="button" id="cancelTrip">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
